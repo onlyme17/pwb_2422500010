@@ -70,10 +70,23 @@ body{margin:0;background:#f8f9fa;color:#212529;font-family:Arial,Helvetica,sans-
 <form class="nav-search search-form" action="<?php echo base_url(); ?>" method="get">
 <input type="search" name="q" value="<?php echo html_escape(isset($keyword) ? $keyword : $this->input->get('q', true)); ?>" placeholder="Search" aria-label="Cari produk">
 </form>
-<a class="cart-link" href="<?php echo base_url('keranjang'); ?>" aria-label="Keranjang belanja">Keranjang <span class="cart-count"><?php $cart_header = $this->session->userdata('keranjang'); echo is_array($cart_header) ? array_sum($cart_header) : 0; ?></span></a>
 <div class="nav-actions">
 <?php if (!empty($pelanggan_login)): ?>
-<a href="<?php echo base_url('profil'); ?>">Profil</a><a href="<?php echo base_url('logout'); ?>">Logout</a>
+<a href="<?php echo base_url('profil'); ?>">Profil</a>
+<a href="<?php echo base_url('pesanan'); ?>">Pesanan</a>
+<a class="cart-link" href="<?php echo base_url('keranjang'); ?>" aria-label="Keranjang belanja">Keranjang <span class="cart-count"><?php
+$cart_header_count = 0;
+if (!empty($pelanggan_login['id'])) {
+    $cart_header_row = $this->db->select('COALESCE(SUM(kp.jumlah), 0) AS jumlah', false)
+        ->from('keranjang k')
+        ->join('keranjang_produk kp', 'kp.keranjang_id = k.id_keranjang', 'left')
+        ->where('k.pelanggan_id', (int) $pelanggan_login['id'])
+        ->get()->row_array();
+    $cart_header_count = $cart_header_row ? (int) $cart_header_row['jumlah'] : 0;
+}
+echo $cart_header_count;
+?></span></a>
+<a href="<?php echo base_url('logout'); ?>">Logout</a>
 <?php else: ?>
 <a href="<?php echo base_url('login'); ?>">Login</a><a class="register" href="<?php echo base_url('register'); ?>">Register</a>
 <?php endif; ?>
