@@ -1,0 +1,30 @@
+PAKET PATCH TUGAS 13 — PEMBAYARAN, UPLOAD BUKTI, CETAK STRUK
+
+PENTING
+- Ini paket PATCH/overlay, bukan salinan penuh proyek. Ekstrak ke folder aplikasi CodeIgniter yang benar.
+- Berdasarkan SQL yang Anda unggah, tabel pelanggan memakai nama_pelanggan dan telp_pelanggan; bukan pelanggan.nama/telepon.
+- Log Anda juga menunjukkan character_limiter() belum tersedia. autoload.php di paket ini memuat helper text.
+
+LOKASI PROYEK (sesuai screenshot terakhir)
+C:\laragon\www\pwb_2422500010\pwb_2422500010\pwb_2422500010
+
+CARA PASANG
+1. Tutup tab aplikasi. Salin/backup folder application dan database terlebih dahulu.
+2. Ekstrak isi ZIP ini ke folder proyek di atas. Pilih Merge/Replace jika Windows bertanya. File yang ditimpa hanya file patch di dalam application/ dan folder upload.
+3. Pastikan application/config/database.php menunjuk ke database pwb_2422500010, username root, dan password sesuai Laragon Anda.
+4. Di phpMyAdmin pilih database pwb_2422500010, lalu tab Import. Jalankan database_upgrade_tugas13_pembayaran.sql dari ZIP ini.
+   Skrip memeriksa keberadaan kolom terlebih dahulu sehingga tidak menambahkan total_bayar dua kali.
+5. Pastikan folder uploads/pembayaran dapat ditulisi oleh PHP.
+6. Buka:
+   http://localhost/pwb_2422500010/pwb_2422500010/pwb_2422500010/
+   lalu uji histori pelanggan, tombol Pembayaran, unggah bukti, daftar admin, dan cetak struk.
+
+CATATAN PENTING TENTANG URL
+URL harus mengikuti jumlah folder yang benar-benar menjadi document root di C:\laragon\www.
+Jangan menambahkan segmen pwb_2422500010 berulang kali jika folder tersebut bukan bagian dari jalur proyek yang diakses Apache.
+
+BATAS VERIFIKASI
+Paket ini memperbaiki dua masalah yang terlihat dari log/sumber SQL Anda:
+- character_limiter() tidak ditemukan (autoload helper text).
+- query admin menggunakan pelanggan.nama/telepon yang tidak ada pada SQL Anda (model diselaraskan ke nama_pelanggan/telp_pelanggan).
+Saya belum dapat menjalankan aplikasi pada komputer Laragon Anda, sehingga tetap perlu uji lokal. Jika masih muncul error, kirim log terbaru dari application/logs.
